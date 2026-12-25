@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#1a1110" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="description" content="h1kari 的博客" />
+    <title>h1kari 的博客</title>
+    <script>
+      // Paint the cached theme before CSS/JS load (see src/theme/index.ts).
+      try {
+        var d = document.documentElement, p = JSON.parse(localStorage.getItem('blog-appearance-v1') || '{}') || {}
+        var t = JSON.parse(localStorage.getItem('blog-theme-v1') || 'null')
+        var m = p.mode === 'light' || p.mode === 'system' ? p.mode : 'dark'
+        if (m === 'system') m = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+        d.dataset.mode = m
+        var pal = t && t.palettes && t.palettes[m]
+        if (pal) for (var k in pal) if (/^[a-z0-9-]{1,40}$/.test(k) && /^#[0-9a-f]{6}$/i.test(pal[k])) d.style.setProperty('--' + k, pal[k])
+        var e = (t && t.effects) || {}
+        if (t && t.wallpaper && p.wallpaper !== false) { d.classList.add('has-wallpaper'); d.style.setProperty('--glass-alpha', (e.glass || 78) + '%') }
+        var bg = pal && pal.bg ? pal.bg : m === 'light' ? '#fff8f7' : '#1a1110'
+        d.style.background = bg
+        document.querySelector('meta[name=theme-color]').setAttribute('content', bg)
+      } catch (err) {}
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,171 @@
+/*
+ * Built-in palettes: Material tonal-spot from seed #c85045 — identical to the
+ * Hyprland/Quickshell Matugen dark theme the site launched with, plus its
+ * light counterpart. A saved site theme overrides these as inline :root
+ * properties (src/theme), so every rule below must use tokens, not literals.
+ */
+:root {
+  color-scheme: dark;
+  --bg: #1a1110;
+  --surface-lowest: #140c0b;
+  --surface: #231918;
+  --surface-soft: #271d1c;
+  --surface-high: #322826;
+  --surface-highest: #3d3231;
+  --text: #f1dedc;
+  --text-muted: #d8c2bf;
+  --text-subtle: #a08c8a;
+  --border: #534341;
+  --accent: #ffb4aa;
+  --accent-dark: #ffdad5;
+  --on-accent: #561e19;
+  --accent-container: #73342d;
+  --secondary: #e7bdb7;
+  --secondary-container: #5d3f3c;
+  --on-secondary-container: #ffdad5;
+  --info: #dfc38c;
+  --info-container: #574419;
+  --danger: #ffb4ab;
+  --danger-container: #93000a;
+  --on-danger: #690005;
+  --shadow: #000000;
+  --success: #a7d5a8;
+  --success-container: #203925;
+  --warning: #f8bd90;
+  --warning-container: #4a3323;
+}
+:root[data-mode="light"] {
+  color-scheme: light;
+  --bg: #fff8f7;
+  --surface-lowest: #ffffff;
+  --surface: #fff0ee;
+  --surface-soft: #fceae7;
+  --surface-high: #f6e4e2;
+  --surface-highest: #f1dedc;
+  --text: #231918;
+  --text-muted: #534341;
+  --text-subtle: #857370;
+  --border: #d8c2bf;
+  --accent: #904a43;
+  --accent-dark: #73342d;
+  --on-accent: #ffffff;
+  --accent-container: #ffdad5;
+  --secondary: #775652;
+  --secondary-container: #ffdad5;
+  --on-secondary-container: #5d3f3c;
+  --info: #715b2e;
+  --info-container: #fddfa6;
+  --danger: #ba1a1a;
+  --danger-container: #ffdad6;
+  --on-danger: #ffffff;
+  --shadow: #000000;
+  --success: #3d693d;
+  --success-container: #bdefbb;
+  --warning: #85540b;
+  --warning-container: #ffdcbb;
+}
+
+:root {
+  /* Tonal fills derived from the palette so they follow any theme. */
+  --surface-tonal: color-mix(in srgb, var(--accent-container) 38%, var(--surface));
+  --surface-tonal-high: color-mix(in srgb, var(--accent-container) 62%, var(--surface));
+
+  /* M3 shape scale */
+  --shape-xs: 6px;
+  --shape-sm: 10px;
+  --shape-md: 14px;
+  --shape-lg: 24px;
+  --shape-xl: 32px;
+  --shape-full: 999px;
+
+  /* M3 motion */
+  --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --ease-decel: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --ease-accel: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
+  --motion-ease: var(--ease-emphasized);
+  --motion-fast: 160ms;
+  --motion-standard: 280ms;
+  --motion-slow: 480ms;
+
+  /* Elevation from the palette's shadow colour */
+  --elevation-1: 0 1px 2px color-mix(in srgb, var(--shadow) 26%, transparent), 0 1px 3px 1px color-mix(in srgb, var(--shadow) 12%, transparent);
+  --elevation-2: 0 1px 2px color-mix(in srgb, var(--shadow) 26%, transparent), 0 3px 8px 2px color-mix(in srgb, var(--shadow) 14%, transparent);
+  --elevation-3: 0 4px 10px 3px color-mix(in srgb, var(--shadow) 16%, transparent), 0 1px 3px color-mix(in srgb, var(--shadow) 26%, transparent);
+  --elevation-4: 0 10px 28px 6px color-mix(in srgb, var(--shadow) 22%, transparent), 0 2px 6px color-mix(in srgb, var(--shadow) 26%, transparent);
+
+  /* Panes: opaque by default, translucent glass over a wallpaper. */
+  --glass-alpha: 100%;
+  --glass-blur: 0px;
+  --wall-blur: 0px;
+  --wall-dim: 55%;
+  --pane: color-mix(in srgb, var(--surface) var(--glass-alpha), transparent);
+  --pane-soft: color-mix(in srgb, var(--surface-soft) var(--glass-alpha), transparent);
+  --pane-high: color-mix(in srgb, var(--surface-high) var(--glass-alpha), transparent);
+  --pane-low: color-mix(in srgb, var(--surface-lowest) var(--glass-alpha), transparent);
+  --pane-tonal: color-mix(in srgb, var(--surface-tonal) var(--glass-alpha), transparent);
+  --pane-border: color-mix(in srgb, var(--border) 45%, transparent);
+
+  --blog-width: 1240px;
+  --editorial: "Songti SC", "Noto Serif CJK SC", Georgia, serif;
+  font: 16px/1.65 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+/* Backdrop blur only costs GPU time when there is a wallpaper to blur. */
+:root { --glass-filter: none; }
+html.has-wallpaper { --glass-blur: 20px; --glass-filter: blur(var(--glass-blur)) saturate(1.25); }
+html.has-wallpaper body { background: transparent; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scrollbar-color: color-mix(in srgb, var(--text-subtle) 55%, transparent) transparent; }
+body { margin: 0; min-height: 100dvh; }
+#app { display: flex; min-height: 100dvh; flex-direction: column; isolation: isolate; }
+#blog-content { flex: 1; }
+#blog-content:focus { outline: none; }
+a { color: var(--accent); text-decoration: none; transition: color var(--motion-fast); }
+a:hover { color: var(--accent-dark); text-decoration: underline; text-underline-offset: .2em; }
+::selection { color: var(--accent-dark); background: var(--accent-container); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.container { max-width: 1120px; margin-inline: auto; padding: 24px clamp(18px,4vw,36px) 60px; }
+button, input, textarea, select { font: inherit; }
+input, textarea, select { accent-color: var(--accent); }
+input, textarea {
+  min-width: 0; padding: .7em .9em; color: var(--text); background: var(--pane-low);
+  border: 1px solid var(--border); border-radius: var(--shape-sm);
+  transition: border-color var(--motion-fast), box-shadow var(--motion-fast), background-color var(--motion-fast);
+}
+input:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
+input::placeholder, textarea::placeholder { color: var(--text-subtle); opacity: 1; }
+textarea { resize: vertical; }
+
+/* Buttons: outlined (.btn) and filled (submit) */
+.btn, button[type=submit] {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 38px; padding: .48em 1.1em; border: 1px solid var(--border); border-radius: var(--shape-full);
+  background: transparent; color: var(--accent); cursor: pointer; font-weight: 500;
+}
+.btn:hover:enabled { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+button[type=submit] { background: var(--accent); color: var(--on-accent); border-color: transparent; font-weight: 600; }
+button[type=submit]:hover:enabled { background: color-mix(in srgb, var(--accent) 88%, var(--on-accent)); box-shadow: var(--elevation-1); }
+:disabled { opacity: .6; cursor: not-allowed; }
+.form-error { color: var(--danger); }
+.blog-skip { position: fixed; top: 8px; left: 8px; z-index: 60; transform: translateY(-200%); background: var(--bg); padding: 8px 14px; border-radius: var(--shape-sm); }
+.blog-skip:focus { transform: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+/* Glass pane utility used by cards and panels */
+.pane {
+  background: var(--pane);
+  border: 1px solid var(--pane-border);
+  backdrop-filter:var(--glass-filter);
+  -webkit-backdrop-filter:var(--glass-filter);
+}
+
+.blog-footer {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
+  width: min(100% - 36px, 1168px); margin-inline: auto; padding-block: 24px 32px;
+  border-top: 1px solid var(--pane-border); color: var(--text-muted); font-size: 12px;
+}
+html.has-wallpaper .blog-footer { text-shadow: 0 1px 6px color-mix(in srgb, var(--bg) 80%, transparent); }
